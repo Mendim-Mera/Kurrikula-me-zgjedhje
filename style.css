@@ -25,9 +25,9 @@ body{
   width:40px; height:40px; border-radius:50%; background:#fff; position:relative; overflow:hidden;
   box-shadow:0 0 0 5px rgba(255,255,255,.25), 0 10px 25px rgba(0,0,0,.25); flex:none;
 }
-.logo-wrap img{position:absolute; width:230px; max-width:none; left:-59px; top:-9px}
+.logo-wrap img{position:absolute; width:60px; max-width:none; left:-59px; top:-9px}
 .logo-wrap.sm{width:60px; height:60px}
-.logo-wrap.sm img{width:123px; left:-31px; top:-5px}
+.logo-wrap.sm img{width:43px; left:-31px; top:-5px}
 
 /* Kartë */
 .card{
