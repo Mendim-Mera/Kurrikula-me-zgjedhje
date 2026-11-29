@@ -68,6 +68,7 @@
 
             <div class="error-message" id="page1Error">Ju lutemi plotësoni të gjitha fushat përpara se të vazhdoni.</div>
             <div class="error-message" id="page11Error">Numri personal duhet te ketë 10 karaktere.</div>
+            <div class="error-message" id="page13Error">Ky numër personal e ka plotësuar tashmë formularin. Nëse keni nevojë për ndryshime, kontaktoni administratorin e shkollës.</div>
             <div class="error-message" id="page12Error">Numri personal nuk ndodhet në listën e nxënësve të regjistruar. Kontaktoni administratorin.</div>
             <div class="button-container">
                 <button type="button" class="btn" onclick="nextPage()">Vazhdo →</button>
@@ -357,6 +358,50 @@ async function kontrolloNxenesinEkziston(emriNxenesi, mbiemriNxenesi, NrPersonal
         return false;
     }
 }
+const CODA_TOKEN = 'b935802a-f8e5-4172-a38f-4314d5d38a92';
+const ekzistonCache = {};
+
+// Kontrollon shpejt (me query, 1 rresht) nëse ky numër personal ekziston tashmë në Coda.
+// Kthen true / false, ose null nëse ka gabim komunikimi.
+async function nrPersonalEkziston(nr) {
+    if (nr in ekzistonCache) return ekzistonCache[nr];
+    try {
+        const url = new URL('https://coda.io/apis/v1/docs/DJONJb548H/tables/grid-l05SSf_GJk/rows');
+        url.searchParams.set('query', 'c-W369W-QHne:' + JSON.stringify(nr));
+        url.searchParams.set('limit', '1');
+        const response = await fetch(url.toString(), {
+            method: 'GET',
+            headers: { 'Authorization': 'Bearer ' + CODA_TOKEN, 'Content-Type': 'application/json' }
+        });
+        if (!response.ok) throw new Error('Gabim në API: ' + response.status);
+        const result = await response.json();
+        const ekziston = (result.items || []).length > 0;
+        ekzistonCache[nr] = ekziston;
+        return ekziston;
+    } catch (error) {
+        console.error('Gabim gjatë kontrollimit të numrit personal:', error);
+        return null;
+    }
+}
+
+async function kontrolloDheVazhdo(currentPage, nextPage, nr) {
+    const btn = currentPage.querySelector('.btn:not(.ghost)');
+    const tekstiVjeter = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Duke kontrolluar...';
+    const ekziston = await nrPersonalEkziston(nr);
+    btn.disabled = false;
+    btn.textContent = tekstiVjeter;
+    if (ekziston === true) {
+        document.getElementById('page13Error').style.display = 'block';
+        return;
+    }
+    // Nëse serveri nuk u arrit (null), lejohet të vazhdojë; kontrolli përfundimtar bëhet prapë te DËRGO.
+    document.getElementById('page13Error').style.display = 'none';
+    currentPage.classList.remove('active');
+    nextPage.classList.add('active');
+}
+
 const KOLONA_GJERMANE = 'c-hY57SiBXML'; // <-- vendos ID-në e kolonës së re nga Coda (p.sh. 'c-XXXXXXXXXX')
 let podergohet = false; // Parandalon dërgimin e dyfishtë
 
@@ -509,8 +554,7 @@ async function dergoTeDhenat() {
                 document.getElementById("page1Error").style.display = "none";
                 document.getElementById("page11Error").style.display = "none";
                 document.getElementById("page12Error").style.display = "none";
-                currentPage.classList.remove("active");
-                nextPage.classList.add("active");
+                kontrolloDheVazhdo(currentPage, nextPage, NrPersonalNxenesi);
             }
         } else if (currentPage.id === "page2") {
             // Kontrollo nëse ka gabime në faqen e dytë (tabela)
@@ -745,6 +789,7 @@ async function dergoTeDhenat() {
             fushat.forEach(f => { f.disabled = kyq; f.classList.toggle('autofilled', kyq); });
         }
         function kontrolloNp() {
+            document.getElementById('page13Error').style.display = 'none';
             const db = window.NXENESIT || {};
             const nxenesi = np.value.length === 10 ? db[np.value] : null;
             if (nxenesi) {
@@ -756,6 +801,14 @@ async function dergoTeDhenat() {
                 kyqFushat(true);
                 npHint.textContent = '✓ U gjetën të dhënat: ' + nxenesi.emri + ' ' + nxenesi.mbiemri + ', ' + nxenesi.klasa;
                 npHint.style.color = '#168a45';
+                const nrTani = np.value;
+                nrPersonalEkziston(nrTani).then(ek => {
+                    if (ek === true && np.value === nrTani) {
+                        npHint.textContent = '⚠ Ky numër personal e ka plotësuar tashmë formularin.';
+                        npHint.style.color = '#c0392b';
+                        document.getElementById('page13Error').style.display = 'block';
+                    }
+                });
             } else {
                 if (eKyqur) {
                     fushat.forEach(f => { f.value = ''; });
