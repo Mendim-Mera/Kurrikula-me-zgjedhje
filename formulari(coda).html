@@ -74,7 +74,13 @@
             <div class="error-message" id="page1Error">Ju lutemi plotësoni të gjitha fushat përpara se të vazhdoni.</div>
             <div class="error-message" id="page11Error">Numri personal duhet te ketë 10 karaktere.</div>
             <div class="error-message" id="page13Error">Ky numër personal e ka plotësuar tashmë formularin. Nëse keni nevojë për ndryshime, kontaktoni administratorin e shkollës.</div>
-            <div class="error-message" id="page12Error">Numri personal nuk ndodhet në listën e nxënësve të regjistruar. Kontaktoni administratorin.</div>
+            <div class="np-error" id="page12Error" role="alert">
+                <div class="np-ico">🔍</div>
+                <div>
+                    <b>Ky numër personal nuk u gjet</b>
+                    <span>Kontrolloje me kujdes numrin (10 karaktere, p.sh. <i>A12345678B</i>). Nëse je i sigurt që është i saktë, kontakto administratorin e shkollës.</span>
+                </div>
+            </div>
             <div class="button-container">
                 <button type="button" class="btn" onclick="nextPage()">Vazhdo →</button>
             </div>
@@ -545,6 +551,13 @@ async function dergoTeDhenat() {
             const mbiemriPrindi = document.getElementById("mbiemri").value;
             const NrPersonalNxenesi = document.getElementById("NrPersonalNxenesi").value;
 
+            if (NrPersonalNxenesi.length === 10 && nrPersonalTelejuar.length > 0 && !nrPersonalTelejuar.includes(NrPersonalNxenesi)) {
+                document.getElementById("page1Error").style.display = "none";
+                document.getElementById("page11Error").style.display = "none";
+                document.getElementById("page12Error").style.display = "flex";
+                return;
+            }
+
             if (emriNxenesi === "" || mbiemriNxenesi === "" || klasa === "" || emriPrindi === "" || mbiemriPrindi === "" || NrPersonalNxenesi === "") {
                 document.getElementById("page1Error").style.display = "block";
                 document.getElementById("page11Error").style.display = "none";
@@ -554,7 +567,7 @@ async function dergoTeDhenat() {
             } else if (nrPersonalTelejuar.length > 0 && !nrPersonalTelejuar.includes(NrPersonalNxenesi)) {
                 document.getElementById("page1Error").style.display = "none";
                 document.getElementById("page11Error").style.display = "none";
-                document.getElementById("page12Error").style.display = "block";
+                document.getElementById("page12Error").style.display = "flex";
             } else {
                 document.getElementById("page1Error").style.display = "none";
                 document.getElementById("page11Error").style.display = "none";
@@ -795,8 +808,18 @@ async function dergoTeDhenat() {
         }
         function kontrolloNp() {
             document.getElementById('page13Error').style.display = 'none';
+            const p12 = document.getElementById('page12Error');
+            const nextBtn = document.querySelector('#page1 .button-container .btn');
             const db = window.NXENESIT || {};
             const nxenesi = np.value.length === 10 ? db[np.value] : null;
+            const nukGjendet = np.value.length === 10 && !nxenesi && Object.keys(db).length > 0;
+
+            // Mesazhi i gabimit + bllokimi i butonit "Vazhdo"
+            p12.style.display = nukGjendet ? 'flex' : 'none';
+            np.classList.toggle('invalid', nukGjendet);
+            nextBtn.disabled = nukGjendet;
+            if (nukGjendet) document.getElementById('page1Error').style.display = 'none';
+
             if (nxenesi) {
                 document.getElementById('emrin').value = nxenesi.emri;
                 document.getElementById('mbiemrin').value = nxenesi.mbiemri;

@@ -300,3 +300,13 @@ td input[type=number]{scroll-margin-top:90px}
 #NrPersonalNxenesi.valid{border-color:var(--green); background:#effaf3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5 9-11'/%3E%3C/svg%3E") no-repeat right 14px center}
 .fsec .input-wrapper{margin-bottom:14px}
 .fsec .form-group{margin-bottom:14px}
+
+/* ===== Gabimi: numri personal nuk gjendet ===== */
+.np-error{display:none; align-items:flex-start; gap:14px; margin:14px 0 0; padding:16px 18px; border-radius:16px;
+  background:linear-gradient(135deg,#fff1f0,#fff8f0); border:1.5px solid #f6c4c2; color:#7a1a1a; animation:shake .4s}
+.np-error .np-ico{flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:22px;
+  background:#fde0de; box-shadow:0 6px 14px -6px rgba(198,47,54,.5)}
+.np-error b{display:block; font-size:15px; margin-bottom:2px; color:#9b1c1c}
+.np-error span{font-size:13px; line-height:1.5; color:#6b3a3a}
+#NrPersonalNxenesi.invalid{border-color:var(--red); background:#fff6f5; box-shadow:0 0 0 4px rgba(198,47,54,.12)}
+.btn:disabled{cursor:not-allowed; filter:grayscale(.4)}
