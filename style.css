@@ -310,3 +310,4 @@ td input[type=number]{scroll-margin-top:90px}
 .np-error span{font-size:13px; line-height:1.5; color:#6b3a3a}
 #NrPersonalNxenesi.invalid{border-color:var(--red); background:#fff6f5; box-shadow:0 0 0 4px rgba(198,47,54,.12)}
 .btn:disabled{cursor:not-allowed; filter:grayscale(.4)}
+.locked{opacity:.5; cursor:not-allowed; background:#f1f3f7 !important}

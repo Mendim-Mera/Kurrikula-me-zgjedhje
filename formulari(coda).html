@@ -846,6 +846,14 @@ async function dergoTeDhenat() {
                 npHint.textContent = hintDefault;
                 npHint.style.color = '';
             }
+
+            // Kur numri nuk ekziston: blloko edhe fushat e tjera (emri, mbiemri, klasa, prindi)
+            ['emrin', 'mbiemrin', 'klasa', 'emri', 'mbiemri'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.toggle('locked', nukGjendet);
+                if (nukGjendet) el.disabled = true;
+                else if (id === 'emri' || id === 'mbiemri' || !eKyqur) el.disabled = false;
+            });
         }
         np.addEventListener('input', kontrolloNp);
         kontrolloNp();

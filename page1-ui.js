@@ -6,7 +6,7 @@
   const cols = ['#2a66bd', '#c62f36', '#16a34a', '#d97706', '#7c3aed', '#0891b2'];
   function update() {
     const em = g('emrin').value.trim(), mb = g('mbiemrin').value.trim(), kl = g('klasa').value;
-    if (np.value.length === 10 && g('emrin').disabled && em) {
+    if (np.value.length === 10 && g('emrin').classList.contains('autofilled') && em) {
       const nm = em.charAt(0).toUpperCase() + em.slice(1).toLowerCase();
       av.textContent = (em[0] + (mb[0] || '')).toUpperCase();
       av.style.background = cols[(em.length + mb.length) % cols.length];
