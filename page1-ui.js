@@ -11,7 +11,7 @@
       av.textContent = (em[0] + (mb[0] || '')).toUpperCase();
       av.style.background = cols[(em.length + mb.length) % cols.length];
       t.textContent = 'Mirë se vjen, ' + nm + '! 👋';
-      sub.textContent = 'Klasa ' + kl + ' · tani zgjidh lëndët që të ngjallin kureshtje.';
+      sub.textContent = 'Klasa ' + kl + ' · tani zgjidh lëndët që të interesojnë për të ardhmen.';
       if (!w.classList.contains('ok')) { w.classList.add('ok'); w.style.animation = 'none'; void w.offsetWidth; w.style.animation = ''; }
     } else {
       w.classList.remove('ok'); av.textContent = '🎓'; av.style.background = '';
