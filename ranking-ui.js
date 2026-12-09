@@ -17,11 +17,21 @@
     notaEdukim_fizik: 'Lëvizje, sport dhe punë ekipi.',
     notaGjuheGjermane: 'Dera drejt studimeve dhe punës në Evropë.'
   };
-  const TYPES = {
-    shkenca: ['Shkencëtari 🔬', 'Të pëlqen të zbulosh si funksionon bota me logjikë dhe eksperimente.', ['notaMatematike', 'notaFizike', 'notaKimi', 'notaBiologji', 'notaTik', 'notaTeknologji']],
-    humane: ['Humanisti 📚', 'Të tërheqin fjalët, historitë dhe gjuhët: je i lindur për të komunikuar.', ['notaLetersi', 'notaHistori', 'notaGjeografi', 'notaGjuheGjermane']],
-    shoqeri: ['Lexuesi i njerëzve 🧠', 'Të intereson pse njerëzit mendojnë e sillen ashtu siç sillen.', ['notaSociologji', 'notaPsikologji']],
-    krijues: ['Krijuesi & Energjiku 🎨', 'Ke shpirt krijues dhe energji për të bërë gjëra me duar e me trup.', ['notaArte', 'notaEdukim_fizik']]
+  const STUDIME = {
+    notaMatematike: 'Inxhinieri, Informatikë, Ekonomi, Financë dhe Statistikë',
+    notaFizike: 'Inxhinieri, Elektronikë, Arkitekturë dhe Energji',
+    notaKimi: 'Farmaci, Mjekësi, Kimi dhe Inxhinieri Kimike',
+    notaBiologji: 'Mjekësi, Stomatologji, Infermieri, Biologji dhe Veterinari',
+    notaTik: 'Informatikë, Inteligjencë Artificiale dhe Siguri Kibernetike',
+    notaLetersi: 'Gjuhë, Gazetari, Edukim dhe Komunikim',
+    notaSociologji: 'Punë Sociale, Shkenca Politike dhe Burime Njerëzore',
+    notaPsikologji: 'Psikologji, Punë Sociale dhe Mjekësi',
+    notaHistori: 'Drejtësi, Shkenca Politike, Diplomaci dhe Arkeologji',
+    notaGjeografi: 'Turizëm, Planifikim Urban, Mjedis dhe Gjeologji',
+    notaTeknologji: 'Inxhinieri, Dizajn Industrial dhe Arkitekturë',
+    notaArte: 'Arkitekturë, Dizajn, Media dhe Arte të Bukura',
+    notaEdukim_fizik: 'Shkenca e Sportit, Fizioterapi dhe Mësimdhënie',
+    notaGjuheGjermane: 'studime ose punë në Gjermani, Austri e Zvicër, Përkthim dhe Turizëm'
   };
   const MEDAL = ['🥇', '🥈', '🥉'];
   const rows = Array.from(document.querySelectorAll('#tabela tbody tr')).map(tr => ({
@@ -109,15 +119,16 @@
     }
     setTimeout(() => box.remove(), 4000);
   }
-  // Profili argëtues në faqen e firmës
+  // Informacion i shkurtër: si të shërbejnë zgjedhjet për studimet e larta
   const p3 = document.getElementById('page3');
   new MutationObserver(() => {
-    if (!p3.classList.contains('active') || document.getElementById('rkType')) return;
-    const sc = {};
-    ranked.slice(0, 5).forEach((r, i) => Object.keys(TYPES).forEach(t => { if (TYPES[t][2].includes(r.key)) sc[t] = (sc[t] || 0) + 5 - i; }));
-    const best = Object.keys(sc).sort((a, b) => sc[b] - sc[a])[0]; if (!best) return;
+    if (!p3.classList.contains('active')) return;
+    const old = document.getElementById('rkType'); if (old) old.remove();
+    const top = ranked.slice(0, 3); if (!top.length) return;
     const d = document.createElement('div'); d.id = 'rkType'; d.className = 'rk-type';
-    d.innerHTML = '<small>Sipas zgjedhjeve të tua je…</small><h3>' + TYPES[best][0] + '</h3><p>' + TYPES[best][1] + '</p>';
+    d.innerHTML = '<h3>🎓 Si të shërbejnë zgjedhjet e tua</h3><ul>' +
+      top.map((r, i) => '<li>' + MEDAL[i] + ' <b>' + r.nm + '</b> të hap rrugën drejt: ' + STUDIME[r.key] + '.</li>').join('') +
+      '</ul><p>Është vetëm orientim: lëndët me zgjedhje të forcojnë bazën për fushat që të interesojnë, por programet e studimit kanë kushte të tyre pranimi.</p>';
     p3.querySelector('.recap').before(d);
   }).observe(p3, { attributes: true, attributeFilter: ['class'] });
   document.getElementById('myForm').addEventListener('reset', () => { ranked = []; sync(); });

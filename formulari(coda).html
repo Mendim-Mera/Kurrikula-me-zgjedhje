@@ -29,17 +29,19 @@
     </div>
 
     <div class="page active" id="page1">
-        <h2>Të dhënat e nxënësit</h2>
-        <p class="lead">Plotëso të dhënat e tua dhe ato të prindit ose kujdestarit ligjor.</p>
+        <h2>Njihemi pak? 👋</h2>
+        <p class="lead">Fillo me numrin personal: ne e bëjmë pjesën tjetër. Pastaj shto emrin e prindit ose kujdestarit.</p>
+        <div class="welcome" id="welcome"><div class="avatar" id="wAv">🎓</div><div><b id="wTitle">Mirë se erdhe!</b><span id="wSub">Shkruaj numrin personal për të filluar.</span></div></div>
         <form id="myForm" autocomplete="off">
 
+            <div class="fsec"><div class="fsec-h"><span>🪪</span>Ti, nxënësi</div>
             <div class="form-group">
                 <label for="NrPersonalNxenesi">Numri Personal i Nxënësit</label>
                 <input type="text" id="NrPersonalNxenesi" name="nrPersonalNxenesi" placeholder="A12345678B" maxlength="10" required>
                 <div class="hint" id="npHint">10 karaktere, siç shkruhet në kartën e identitetit. Të dhënat e tua do të plotësohen automatikisht.</div>
             </div>
 
-            <p class="section-title">Emri dhe Mbiemri i Nxënësit</p>
+            <p class="section-title">Emri dhe mbiemri</p>
             <div class="input-wrapper">
                 <input type="text" id="emrin" class="input-box" placeholder="Emri">
                 <input type="text" id="mbiemrin" class="input-box" placeholder="Mbiemri">
@@ -60,12 +62,15 @@
                 </select>
             </div>
 
-            <p class="section-title">Emri dhe Mbiemri i Prindit ose Kujdestarit Ligjor</p>
+            </div>
+
+            <div class="fsec par"><div class="fsec-h"><span>👨‍👩‍👧</span>Prindi ose kujdestari ligjor</div>
             <div class="input-wrapper">
                 <input type="text" id="emri" class="input-box" placeholder="Emri">
                 <input type="text" id="mbiemri" class="input-box" placeholder="Mbiemri">
             </div>
 
+            </div>
             <div class="error-message" id="page1Error">Ju lutemi plotësoni të gjitha fushat përpara se të vazhdoni.</div>
             <div class="error-message" id="page11Error">Numri personal duhet te ketë 10 karaktere.</div>
             <div class="error-message" id="page13Error">Ky numër personal e ka plotësuar tashmë formularin. Nëse keni nevojë për ndryshime, kontaktoni administratorin e shkollës.</div>
@@ -839,5 +844,6 @@ async function dergoTeDhenat() {
     })();
 </script>
 <script src="ranking-ui.js"></script>
+<script src="page1-ui.js"></script>
 </body>
 </html>
