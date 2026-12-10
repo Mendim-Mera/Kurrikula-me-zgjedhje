@@ -1,5 +1,5 @@
 // Lista e nxënësve të klasave 11: numri personal -> emri, mbiemri, klasa.
-// Gjeneruar nga Klasa 11.xlsx më 2026-11-29. Ky është edhe lista e numrave personalë të lejuar në formular.
+// Gjeneruar nga Klasa 11.xlsx më 2026-12-10. Ky është edhe lista e numrave personalë të lejuar në formular.
 window.NXENESIT = {
   "L00326007W": { emri: "RAMADAN", mbiemri: "BASHA", klasa: "11-A" },
   "L00807074N": { emri: "Mario", mbiemri: "Buci", klasa: "11-A" },
