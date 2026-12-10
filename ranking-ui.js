@@ -41,10 +41,11 @@
   const tc = document.querySelector('.table-container');
   const ui = document.createElement('div');
   ui.className = 'rk';
-  ui.innerHTML = '<div class="rk-h">🎯 Renditja ime <span id="rkCount"></span></div>' +
-    '<ol id="rkList" class="rk-list"></ol><div id="rkEmpty" class="rk-empty">Prek një lëndë më poshtë për ta shtuar këtu 👇</div>' +
-    '<div class="rk-h">📚 Lëndët e lira <button type="button" class="btn ghost mini" id="rkAll">Shto të gjitha</button></div>' +
-    '<div id="rkPool" class="rk-pool"></div>';
+  // Lëndët e pazgjedhura janë sipër, që fokusi të mbetet aty ku zgjedh; renditja e ruajtur del poshtë tyre.
+  ui.innerHTML = '<div class="rk-h"><b id="rkNext"></b><button type="button" class="btn ghost mini" id="rkAll">Shto të gjitha</button></div>' +
+    '<div id="rkPool" class="rk-pool"></div>' +
+    '<div class="rk-h">🎯 Renditja ime <span id="rkCount"></span></div>' +
+    '<ol id="rkList" class="rk-list"></ol><div id="rkEmpty" class="rk-empty">Lëndët që zgjedh shfaqen këtu, sipas radhës.</div>';
   tc.parentNode.insertBefore(ui, tc);
   tc.classList.add('rk-hidden');
   const list = ui.querySelector('#rkList'), pool = ui.querySelector('#rkPool');
@@ -70,6 +71,7 @@
     });
     rows.filter(r => !ranked.includes(r)).forEach(r => pool.appendChild(card(r, false)));
     ui.querySelector('#rkCount').textContent = ranked.length + '/14';
+    ui.querySelector('#rkNext').textContent = ranked.length < 14 ? '👉 Zgjidh lëndën #' + (ranked.length + 1) : '✅ I rendite të gjitha lëndët!';
     ui.querySelector('#rkEmpty').style.display = ranked.length ? 'none' : 'block';
     ui.querySelector('#rkAll').style.display = ranked.length === 14 ? 'none' : '';
     if (celebrate && ranked.length === 14) boom();

@@ -311,3 +311,7 @@ td input[type=number]{scroll-margin-top:90px}
 #NrPersonalNxenesi.invalid{border-color:var(--red); background:#fff6f5; box-shadow:0 0 0 4px rgba(198,47,54,.12)}
 .btn:disabled{cursor:not-allowed; filter:grayscale(.4)}
 .locked{opacity:.5; cursor:not-allowed; background:#f1f3f7 !important}
+#rkNext{font-size:15px}
+.rk-pool:empty{display:none}
+.rk-pool{margin-bottom:6px}
+.rk-list{margin-top:2px}
