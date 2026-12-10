@@ -339,3 +339,8 @@ td input[type=number]{scroll-margin-top:90px}
 .kr-err{color:var(--red); font-size:13px; min-height:18px; margin:6px 0}
 .kr-x{position:absolute; top:12px; right:12px; border:0; background:var(--soft); width:32px; height:32px; border-radius:50%; cursor:pointer}
 .kr-big{font-size:46px; text-align:center} #krOk{text-align:center}
+.kr-status{margin:14px 0 0; padding:14px 16px; border-radius:14px; font-size:13.5px; line-height:1.5; animation:rise .4s both}
+.kr-status[hidden]{display:none}
+.kr-status.wait{background:#fff7e0; border:1.5px solid #f3dc9a; color:#7a5a00}
+.kr-status.ok{background:#effaf3; border:1.5px solid #a9dfbf; color:#14683a}
+.kr-status.no{background:#fff1f0; border:1.5px solid #f6c4c2; color:#9b1c1c}

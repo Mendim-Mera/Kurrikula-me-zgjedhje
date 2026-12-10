@@ -1,6 +1,7 @@
 // Kërkesë për ndryshim zgjedhjesh nga nxënësit që e kanë plotësuar tashmë formularin.
 // SETUP: te Coda krijo një tabelë "Kërkesat" me kolonat (emrat saktësisht):
-//   Numri personal, Emri, Mbiemri, Klasa, Arsyeja, Statusi
+//   Numri personal, Emri, Mbiemri, Klasa, Arsyeja, Statusi, Përgjigjja
+// Statusi: zgjedhje me 3 vlera: Në pritje / Pranuar / Refuzuar. Përgjigjja: tekst i lirë (opsional) që e sheh nxënësi.
 // pastaj ngjit ID-në e tabelës këtu (duket si grid-xxxxxxxx):
 const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
 
@@ -15,7 +16,7 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
     '<label class="kr-ck"><input type="checkbox" id="krPrind"> Prindi ose kujdestari është në dijeni të kësaj kërkese</label>' +
     '<div class="kr-err" id="krErr"></div>' +
     '<button type="button" class="btn" id="krSend">Dërgo kërkesën</button></div>' +
-    '<div id="krOk" hidden><div class="kr-big">✅</div><h3>Kërkesa u dërgua!</h3><p>Administratori do ta shqyrtojë dhe do të njoftohesh nëse ndryshimi pranohet.</p><button type="button" class="btn ghost" id="krClose">Mbyll</button></div></div>';
+    '<div id="krOk" hidden><div class="kr-big">✅</div><h3>Kërkesa u dërgua!</h3><p>Administratori do ta shqyrtojë. Për të parë përgjigjen, kthehu në formular dhe shkruaj përsëri numrin tënd personal: statusi shfaqet aty.</p><button type="button" class="btn ghost" id="krClose">Mbyll</button></div></div>';
   document.body.appendChild(m);
   const close = () => { m.hidden = true; };
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('.kr-x') || e.target.id === 'krClose') close(); });
@@ -43,9 +44,40 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
           { column: 'Statusi', value: 'Në pritje' }] }] })
       });
       const j = await r.json();
-      if (j.addedRowIds && j.addedRowIds.length) { g('krForm').hidden = true; g('krOk').hidden = false; }
+      if (j.addedRowIds && j.addedRowIds.length) { g('krForm').hidden = true; g('krOk').hidden = false; setTimeout(kontrolloStatusin, 1500); }
       else err.textContent = 'Kërkesa nuk u dërgua. Provo përsëri ose kontakto administratorin.';
     } catch (e) { err.textContent = 'Gabim lidhjeje. Provo përsëri.'; }
     btn.disabled = false; btn.textContent = 'Dërgo kërkesën';
   });
+
+  // ===== Statusi i kërkesës: nxënësi e sheh vetë kur shkruan numrin personal =====
+  const box = document.createElement('div'); box.className = 'kr-status'; box.id = 'krStatus'; box.hidden = true;
+  g('page12Error').before(box);
+  async function kerkesaEFundit(nr) {
+    const base = 'https://coda.io/apis/v1/docs/DJONJb548H/tables/' + KERKESAT_TABLE_ID + '/rows?useColumnNames=true&limit=200';
+    const h = { headers: { 'Authorization': 'Bearer ' + CODA_TOKEN } };
+    let r = await fetch(base + '&query=' + encodeURIComponent('"Numri personal":' + JSON.stringify(nr)), h);
+    if (!r.ok) r = await fetch(base, h);
+    if (!r.ok) return null;
+    const items = ((await r.json()).items || []).filter(x => x.values && x.values['Numri personal'] === nr);
+    items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    return items[0] || null;
+  }
+  async function kontrolloStatusin() {
+    const np = g('NrPersonalNxenesi'), nr = np.value, btn = g('btnKerkese');
+    box.hidden = true; btn.hidden = false;
+    if (!KERKESAT_TABLE_ID || nr.length !== 10 || !g('emrin').classList.contains('autofilled')) return;
+    let k = null, ek = null;
+    try { [k, ek] = await Promise.all([kerkesaEFundit(nr), nrPersonalEkziston(nr)]); } catch (e) { return; }
+    if (!k || np.value !== nr) return;
+    const st = String(k.values['Statusi'] || '').toLowerCase(), pergj = k.values['Përgjigjja'] ? ' ' + k.values['Përgjigjja'] : '';
+    let html = '', cls = '';
+    if (st.includes('pritje')) { cls = 'wait'; html = '⏳ <b>Kërkesa jote është në pritje.</b> Administratori ende nuk e ka shqyrtuar.'; btn.hidden = true; }
+    else if (st.includes('pranuar')) {
+      if (ek === false) { cls = 'ok'; html = '✅ <b>Kërkesa u pranua!</b> Tani mund ta plotësosh formularin përsëri me zgjedhjet e reja.' + pergj; }
+    } else if (st.includes('refuz')) { cls = 'no'; html = '❌ <b>Kërkesa u refuzua.</b>' + pergj; }
+    if (html) { box.className = 'kr-status ' + cls; box.innerHTML = html; box.hidden = false; }
+  }
+  g('NrPersonalNxenesi').addEventListener('input', () => setTimeout(kontrolloStatusin, 0));
+  kontrolloStatusin();
 })();
