@@ -38,6 +38,21 @@
                 <label for="NrPersonalNxenesi">Numri personal i nxënësit <span class="start-badge">Fillo këtu 👇</span></label>
                 <input type="text" id="NrPersonalNxenesi" name="nrPersonalNxenesi" placeholder="Kliko këtu dhe shkruaj numrin…" maxlength="10" required autocomplete="off" autocapitalize="characters">
                 <div class="hint" id="npHint">10 karaktere, siç shkruhet në kartën e identitetit. Të dhënat e tua do të plotësohen automatikisht.</div>
+            <div class="np-error" id="page12Error" role="alert">
+                <div class="np-ico">🔍</div>
+                <div>
+                    <b>Ky numër personal nuk u gjet</b>
+                    <span>Kontrolloje me kujdes numrin (10 karaktere, p.sh. <i>A12345678B</i>). Nëse je i sigurt që është i saktë, kontakto administratorin e shkollës.</span>
+                </div>
+            </div>
+            <div class="np-error info" id="page13Error" role="alert">
+                <div class="np-ico">📝</div>
+                <div>
+                    <b>Ky numër personal e ka plotësuar tashmë formularin</b>
+                    <span>Nëse dëshiron të ndryshosh zgjedhjet, dërgo një kërkesë dhe administratori e shqyrton.</span>
+                    <button type="button" class="btn mini" id="btnKerkese">✏️ Kërko ndryshim të zgjedhjeve</button>
+                </div>
+            </div>
             </div>
 
             <p class="section-title">Emri dhe mbiemri</p>
@@ -72,21 +87,6 @@
             </div>
             <div class="error-message" id="page1Error">Ju lutemi plotësoni të gjitha fushat përpara se të vazhdoni.</div>
             <div class="error-message" id="page11Error">Numri personal duhet te ketë 10 karaktere.</div>
-            <div class="np-error info" id="page13Error" role="alert">
-                <div class="np-ico">📝</div>
-                <div>
-                    <b>Ky numër personal e ka plotësuar tashmë formularin</b>
-                    <span>Nëse dëshiron të ndryshosh zgjedhjet, dërgo një kërkesë dhe administratori e shqyrton.</span>
-                    <button type="button" class="btn mini" id="btnKerkese">✏️ Kërko ndryshim të zgjedhjeve</button>
-                </div>
-            </div>
-            <div class="np-error" id="page12Error" role="alert">
-                <div class="np-ico">🔍</div>
-                <div>
-                    <b>Ky numër personal nuk u gjet</b>
-                    <span>Kontrolloje me kujdes numrin (10 karaktere, p.sh. <i>A12345678B</i>). Nëse je i sigurt që është i saktë, kontakto administratorin e shkollës.</span>
-                </div>
-            </div>
             <div class="button-container">
                 <button type="button" class="btn" onclick="nextPage()">Vazhdo →</button>
             </div>

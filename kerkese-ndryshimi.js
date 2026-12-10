@@ -7,6 +7,7 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
 
 (function () {
   const g = id => document.getElementById(id);
+  const lokale = {}; // kërkesat e dërguara tani, para se Coda t'i kthejë në listë
   const m = document.createElement('div');
   m.className = 'kr-bg'; m.hidden = true;
   m.innerHTML = '<div class="kr-box" role="dialog" aria-modal="true"><button type="button" class="kr-x" aria-label="Mbyll">✕</button>' +
@@ -44,7 +45,7 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
           { column: 'Statusi', value: 'Në pritje' }] }] })
       });
       const j = await r.json();
-      if (j.addedRowIds && j.addedRowIds.length) { g('krForm').hidden = true; g('krOk').hidden = false; setTimeout(kontrolloStatusin, 1500); }
+      if (j.addedRowIds && j.addedRowIds.length) { g('krForm').hidden = true; g('krOk').hidden = false; lokale[g('NrPersonalNxenesi').value] = Date.now(); kontrolloStatusin(); }
       else err.textContent = 'Kërkesa nuk u dërgua. Provo përsëri ose kontakto administratorin.';
     } catch (e) { err.textContent = 'Gabim lidhjeje. Provo përsëri.'; }
     btn.disabled = false; btn.textContent = 'Dërgo kërkesën';
@@ -69,8 +70,10 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
     if (!KERKESAT_TABLE_ID || nr.length !== 10 || !g('emrin').classList.contains('autofilled')) return;
     let k = null, ek = null;
     try { [k, ek] = await Promise.all([kerkesaEFundit(nr), nrPersonalEkziston(nr)]); } catch (e) { return; }
-    if (!k || np.value !== nr) return;
-    const st = String(k.values['Statusi'] || '').toLowerCase(), pergj = k.values['Përgjigjja'] ? ' ' + k.values['Përgjigjja'] : '';
+    if (np.value !== nr) return;
+    const eRe = lokale[nr] && (!k || new Date(k.createdAt).getTime() < lokale[nr] - 5000);
+    if (!k && !eRe) return;
+    const st = eRe ? 'në pritje' : String(k.values['Statusi'] || '').toLowerCase(), pergj = !eRe && k.values['Përgjigjja'] ? ' ' + k.values['Përgjigjja'] : '';
     let html = '', cls = '';
     if (st.includes('pritje')) { cls = 'wait'; html = '⏳ <b>Kërkesa jote është në pritje.</b> Administratori ende nuk e ka shqyrtuar.'; btn.hidden = true; }
     else if (st.includes('pranuar')) {

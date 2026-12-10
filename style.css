@@ -344,3 +344,4 @@ td input[type=number]{scroll-margin-top:90px}
 .kr-status.wait{background:#fff7e0; border:1.5px solid #f3dc9a; color:#7a5a00}
 .kr-status.ok{background:#effaf3; border:1.5px solid #a9dfbf; color:#14683a}
 .kr-status.no{background:#fff1f0; border:1.5px solid #f6c4c2; color:#9b1c1c}
+[hidden]{display:none !important}
