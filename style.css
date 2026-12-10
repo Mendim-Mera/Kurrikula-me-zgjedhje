@@ -315,3 +315,27 @@ td input[type=number]{scroll-margin-top:90px}
 .rk-pool:empty{display:none}
 .rk-pool{margin-bottom:6px}
 .rk-list{margin-top:2px}
+
+/* ===== Kutia e numrit personal: duket qartë si fushë bosh ===== */
+.start-badge{display:inline-block; margin-left:8px; padding:2px 10px; border-radius:999px; background:var(--red); color:#fff; font-size:11.5px; font-weight:600; animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+#NrPersonalNxenesi{text-align:left; background:#fff; border:2px solid var(--blue-500); border-radius:14px; font-weight:700; letter-spacing:.14em; font-size:18px}
+#NrPersonalNxenesi::placeholder{font-weight:500; font-style:italic; letter-spacing:0; font-size:14px; color:#8d9bb5}
+#NrPersonalNxenesi:placeholder-shown:not(:focus){background:#f7faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%232a66bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E") no-repeat right 14px center; animation:ring 2s infinite}
+#NrPersonalNxenesi:focus{outline:none; box-shadow:0 0 0 4px rgba(42,102,189,.22)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(42,102,189,.4)}70%,100%{box-shadow:0 0 0 10px rgba(42,102,189,0)}}
+/* ===== Kërkesa për ndryshim ===== */
+.np-error.info{background:linear-gradient(135deg,#eef4ff,#f6f9ff); border-color:#b9cdf0; color:var(--blue-900); animation:none}
+.np-error.info .np-ico{background:#dbe8fb}
+.np-error.info b{color:var(--blue-900)} .np-error.info span{color:var(--muted); display:block; margin-bottom:10px}
+.kr-bg{position:fixed; inset:0; z-index:50; background:rgba(8,25,60,.55); display:grid; place-items:center; padding:16px; backdrop-filter:blur(3px)}
+.kr-bg[hidden]{display:none}
+.kr-box{position:relative; width:min(460px,100%); max-height:92vh; overflow:auto; background:#fff; border-radius:20px; padding:22px; animation:pop .35s both}
+.kr-box h3{margin:0 0 6px; color:var(--blue-900)} .kr-who{margin:0 0 14px; font-size:13px; color:var(--muted)}
+.kr-box label{display:block; font-size:13px; font-weight:600; margin:10px 0 6px}
+.kr-box textarea{width:100%; box-sizing:border-box; padding:12px; border:2px solid var(--line); border-radius:12px; font:inherit; resize:vertical}
+.kr-box textarea:focus{outline:none; border-color:var(--blue-500)}
+.kr-ck{font-weight:500 !important; display:flex !important; gap:8px; align-items:flex-start}
+.kr-err{color:var(--red); font-size:13px; min-height:18px; margin:6px 0}
+.kr-x{position:absolute; top:12px; right:12px; border:0; background:var(--soft); width:32px; height:32px; border-radius:50%; cursor:pointer}
+.kr-big{font-size:46px; text-align:center} #krOk{text-align:center}
