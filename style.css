@@ -345,3 +345,11 @@ td input[type=number]{scroll-margin-top:90px}
 .kr-status.ok{background:#effaf3; border:1.5px solid #a9dfbf; color:#14683a}
 .kr-status.no{background:#fff1f0; border:1.5px solid #f6c4c2; color:#9b1c1c}
 [hidden]{display:none !important}
+
+/* ===== Faqja 1: jeshile = e plotësuar, e kuqe = e paplotësuar ===== */
+#page1 .st-ok{border-color:var(--green) !important; background-color:#effaf3 !important; box-shadow:0 0 0 3px rgba(22,163,74,.14) !important; -webkit-text-fill-color:#0f6b32; color:#0f6b32}
+#page1 .st-bad{border-color:var(--red) !important; background-color:#fff3f2 !important; box-shadow:0 0 0 3px rgba(198,47,54,.10) !important}
+#page1 select.st-ok{background-color:#effaf3 !important}
+#page1 select.st-bad{background-color:#fff3f2 !important}
+#page1 input.st-ok:focus,#page1 select.st-ok:focus{box-shadow:0 0 0 4px rgba(22,163,74,.25) !important}
+#page1 input.st-bad:focus,#page1 select.st-bad:focus{box-shadow:0 0 0 4px rgba(198,47,54,.22) !important}
