@@ -35,6 +35,12 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
     if (!g('krPrind').checked) { err.textContent = 'Konfirmo që prindi ose kujdestari është në dijeni.'; return; }
     btn.disabled = true; btn.textContent = 'Duke dërguar…'; err.textContent = '';
     try {
+      // Një nxënës lejohet vetëm një kërkesë: kontrollo përsëri në Coda para dërgimit
+      const nr0 = g('NrPersonalNxenesi').value;
+      if (lokale[nr0] || await kerkesaEFundit(nr0)) {
+        err.textContent = 'Ke dërguar tashmë një kërkesë. Lejohet vetëm një kërkesë për nxënës.';
+        btn.disabled = false; btn.textContent = 'Dërgo kërkesën'; kontrolloStatusin(); return;
+      }
       const r = await fetch('https://coda.io/apis/v1/docs/DJONJb548H/tables/' + KERKESAT_TABLE_ID + '/rows', {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + CODA_TOKEN, 'Content-Type': 'application/json' },
@@ -59,7 +65,7 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
     const h = { headers: { 'Authorization': 'Bearer ' + CODA_TOKEN } };
     let r = await fetch(base + '&query=' + encodeURIComponent('"Numri personal":' + JSON.stringify(nr)), h);
     if (!r.ok) r = await fetch(base, h);
-    if (!r.ok) return null;
+    if (!r.ok) throw new Error('kerkesat');
     const items = ((await r.json()).items || []).filter(x => x.values && x.values['Numri personal'] === nr);
     items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     return items[0] || null;
@@ -75,10 +81,14 @@ const KERKESAT_TABLE_ID = 'grid-6HwdITIJme';
     if (!k && !eRe) return;
     const st = eRe ? 'në pritje' : String(k.values['Statusi'] || '').toLowerCase(), pergj = !eRe && k.values['Përgjigjja'] ? ' ' + k.values['Përgjigjja'] : '';
     let html = '', cls = '';
-    if (st.includes('pritje')) { cls = 'wait'; html = '⏳ <b>Kërkesa jote është në pritje.</b> Administratori ende nuk e ka shqyrtuar.'; btn.hidden = true; }
+    btn.hidden = true; // kërkesa e dytë nuk lejohet kurrë, çfarëdo statusi të ketë e para
+    if (st.includes('pritje')) { cls = 'wait'; html = '⏳ <b>Kërkesa jote është në pritje.</b> Administratori ende nuk e ka shqyrtuar.'; }
     else if (st.includes('pranuar')) {
-      if (ek === false) { cls = 'ok'; html = '✅ <b>Kërkesa u pranua!</b> Tani mund ta plotësosh formularin përsëri me zgjedhjet e reja.' + pergj; }
-    } else if (st.includes('refuz')) { cls = 'no'; html = '❌ <b>Kërkesa u refuzua.</b>' + pergj; }
+      cls = 'ok';
+      html = ek === false ? '✅ <b>Kërkesa u pranua!</b> Tani mund ta plotësosh formularin përsëri me zgjedhjet e reja.' + pergj
+                          : '✅ <b>Kërkesa jote u pranua dhe u përdor.</b> Nuk lejohet kërkesë tjetër për ndryshim.';
+    } else if (st.includes('refuz')) { cls = 'no'; html = '❌ <b>Kërkesa u refuzua.</b> Nuk lejohet kërkesë tjetër për ndryshim.' + pergj; }
+    else { cls = 'wait'; html = 'ℹ️ Ke dërguar tashmë një kërkesë për ndryshim.'; }
     if (html) { box.className = 'kr-status ' + cls; box.innerHTML = html; box.hidden = false; }
   }
   g('NrPersonalNxenesi').addEventListener('input', () => setTimeout(kontrolloStatusin, 0));
